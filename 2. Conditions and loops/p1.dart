@@ -1,87 +1,12 @@
-import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+//Write a dart program to check if the number is odd or even.
+import 'dart:io';
+void main() {
+  stdout.write('Enter a number: ');
+  int number = int.parse(stdin.readLineSync()!);
 
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.blueGrey,
-        title: Text("Homepage", style: TextStyle(color: Colors.amber)),
-        // leading: Icon(Icons.home, color: Colors.green),
-        // actions: [
-        //   IconButton(onPressed: () {}, icon: Icon(Icons.settings)),
-        //   IconButton(onPressed: () {}, icon: Icon(Icons.person_2_outlined)),
-        // ],
-      ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(10),
-              child: Text(
-                "Hello 63C",
-                style: GoogleFonts.lobster(
-                  fontSize: 20,
-                  color: Colors.amber,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-            Text("Welcome to the homepage"),
-            SizedBox(
-              height: 200,
-              width: 200,
-              child: Card(color: Colors.cyan, child: Text("Card")),
-            ),
-            Container(
-              height: 300,
-              width: 400,
-              padding: EdgeInsets.all(20),
-              margin: EdgeInsets.all(20),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: Colors.blueGrey,
-                border: Border.all(width: 5, color: Colors.cyan),
-                borderRadius: BorderRadius.all(Radius.circular(20)),
-              ),
-              child: Image.asset("assets/images/flutter.png"),
-            ),
-            Image.network(
-              "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Image_created_with_a_mobile_phone.png/960px-Image_created_with_a_mobile_phone.png",
-            ),
-          ],
-        ),
-      ),
-
-      floatingActionButton: FloatingActionButton(
-        foregroundColor: Colors.amber,
-        onPressed: () {},
-        child: Icon(Icons.add),
-      ),
-
-      endDrawer: NavigationDrawer(
-        children: [
-          DrawerHeader(
-            child: UserAccountsDrawerHeader(
-              accountName: Text("Name"),
-              accountEmail: Text("Email"),
-            ),
-          ),
-          ListTile(
-            leading: Icon(Icons.home),
-            title: Text("Homepage"),
-            onTap: () {},
-          ),
-          ListTile(
-            leading: Icon(Icons.person),
-            title: Text("ProfilePage"),
-            onTap: () {},
-          ),
-        ],
-      ),
-    );
+  if (number % 2 == 0) {
+    print('$number is even');
+  } else {
+    print('$number is odd');
   }
 }
